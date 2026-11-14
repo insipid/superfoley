@@ -35,7 +35,7 @@ def _fraction(s: str | None) -> Fraction:
 def probe(path: str | Path) -> MediaInfo:
     r = subprocess.run(
         ["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json",
-         str(path)], capture_output=True, text=True)
+         str(path)], capture_output=True, text=True, stdin=subprocess.DEVNULL)
     if r.returncode != 0:
         raise ProbeError(f"cannot read {path} as a media file")
     info = json.loads(r.stdout)

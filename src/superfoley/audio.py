@@ -20,7 +20,8 @@ def has_audio(video: str | Path) -> bool:
     out = subprocess.run(
         ["ffprobe", "-v", "error", "-select_streams", "a",
          "-show_entries", "stream=index", "-of", "csv=p=0", str(video)],
-        check=True, capture_output=True, text=True).stdout
+        check=True, capture_output=True, text=True,
+        stdin=subprocess.DEVNULL).stdout
     return bool(out.strip())
 
 
@@ -32,7 +33,7 @@ def extract_audio(video: str | Path, wav_path: str | Path) -> Path:
     subprocess.run(
         ["ffmpeg", "-v", "error", "-y", "-i", str(video), "-vn",
          "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", str(wav_path)],
-        check=True)
+        check=True, stdin=subprocess.DEVNULL)
     return wav_path
 
 

@@ -21,7 +21,7 @@ class RenderError(RuntimeError):
 
 
 def _run(cmd: list[str]) -> None:
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    r = subprocess.run(cmd, capture_output=True, text=True, stdin=subprocess.DEVNULL)
     if r.returncode != 0:
         lines = [ln for ln in r.stderr.strip().splitlines() if ln.strip()]
         raise RenderError(f"ffmpeg failed: {lines[-1] if lines else 'exit %d' % r.returncode}")
@@ -122,7 +122,7 @@ def _video_duration(path: str | Path) -> float:
     """Duration of the first video stream (the container duration can include longer audio)."""
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
                         "stream=duration", "-of", "csv=p=0", str(path)],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, stdin=subprocess.DEVNULL)
     try:
         return float(r.stdout.split()[0])
     except (IndexError, ValueError):

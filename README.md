@@ -65,3 +65,7 @@ Folder mode only looks at the top level of the input folder, ignores hidden file
 - Output keeps the input's resolution, so large inputs re-encode slowly. A 3-minute 1440x2560 clip took about 50 seconds on a 2-CPU machine. Use `--scale` for quick previews.
 - Docker on a Mac runs without GPU; none is needed.
 - Plan and design notes: [docs/PLAN.md](docs/PLAN.md).
+
+## Joining videos by hand
+
+`scripts/join-videos.sh` joins any set of videos into one browser-friendly MP4 using the same method as `supersupercut.mp4` (normalise each to one size/fps/audio format, then copy-join with the index first). Takes files, a list file (`-l`), or paths on stdin; run it with `-h` for options.
